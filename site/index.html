@@ -3,15 +3,149 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Slugbot</title>
+<title>Slugbot: A Touch-Only Swarm That Lives Like a Slime Mold</title>
+<meta name="description" content="A perspective on touch-only swarm robots that aggregate, crawl as a slug and sporulate like Dictyostelium. Simulations, sweeps, a no-custom-PCB hardware design and an AI-agent brief.">
+<meta property="og:title" content="Slugbot: A Touch-Only Swarm That Lives Like a Slime Mold">
+<meta property="og:image" content="figures/fig_teaser.png">
+<style>
+  :root{
+    --bg:#f7f4ee; --card:#fffdf9; --ink:#2b2d35; --muted:#6b6e78; --line:#e4ded2;
+    --teal:#2f8f88; --teal-soft:#e3f1ef; --gold:#c99a1e; --gold-soft:#f6edd2;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:17px/1.65 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+  .sans{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif}
+  main{max-width:880px;margin:0 auto;padding:56px 22px 40px}
+  header{text-align:center}
+  .kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:600}
+  h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin:.35em 0 .3em;font-weight:600}
+  .tagline{color:var(--muted);font-size:clamp(16px,2.4vw,19px);margin:0 auto 1.4em;max-width:640px;font-style:italic}
+  .authors{font-size:16px;line-height:1.9}
+  .authors .todo{color:#b4442f;background:#fbe9e4;border-radius:4px;padding:1px 6px;font-size:14px}
+  .authors .ai{color:var(--muted);font-size:15px}
+  .buttons{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:26px 0 8px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;
+    background:var(--ink);color:#fff;text-decoration:none;font-size:15px;font-weight:500}
+  .btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+  .btn:hover{opacity:.88}
+  figure{margin:36px 0}
+  figure img,video{width:100%;display:block;border-radius:12px;border:1px solid var(--line);background:#1b1c20}
+  figure img.light{background:#fff}
+  figcaption{color:var(--muted);font-size:14.5px;margin-top:10px;line-height:1.5}
+  h2{font-size:26px;font-weight:600;margin:56px 0 14px;padding-top:6px}
+  h2::before{content:"";display:block;width:36px;height:3px;background:var(--gold);border-radius:2px;margin-bottom:14px}
+  p{margin:0 0 1em}
+  .abstract{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 26px;text-align:justify;hyphens:auto}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;text-decoration:none;color:inherit;display:block;transition:transform .15s,border-color .15s}
+  a.card:hover{transform:translateY(-2px);border-color:var(--teal)}
+  .card .tag{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);font-weight:600}
+  .card h3{margin:.3em 0 .35em;font-size:19px;font-weight:600}
+  .card p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:640px){.two{grid-template-columns:1fr} main{padding-top:36px} .abstract{text-align:left;padding:18px}}
+  .nw{white-space:nowrap} .narrow{max-width:600px;margin-left:auto;margin-right:auto}
+  pre{background:#25272e;color:#e9e6de;border-radius:12px;padding:18px 20px;overflow-x:auto;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:0}
+  .copy{float:right;font-size:13px;border:1px solid #4a4d57;background:transparent;color:#e9e6de;border-radius:6px;padding:3px 10px;cursor:pointer}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:var(--gold-soft);padding:1px 5px;border-radius:4px}
+  .note{background:var(--teal-soft);border-radius:14px;padding:18px 22px}
+  ul{padding-left:1.2em} li{margin:.3em 0}
+  footer{border-top:1px solid var(--line);margin-top:64px;padding-top:22px;color:var(--muted);font-size:14px;text-align:center}
+  footer a,main a:not(.btn):not(.card){color:var(--teal)}
+</style>
 </head>
-<body style="font:17px/1.6 system-ui,sans-serif;max-width:720px;margin:48px auto;padding:0 20px;color:#2b2d35;background:#faf8f3">
-<h1>Slugbot</h1>
-<p>A touch-only robot swarm that lives like a slime mold. The full project page is on its way.</p>
-<ul>
-<li><a href="sims/v1-touch-slug.html">v1: touch rules and the teardrop slug</a></li>
-<li><a href="sims/v2-life-cycle.html">v2: the full life cycle</a></li>
-<li><a href="sims/v3-decentralized.html">v3: no central planner</a></li>
-</ul>
+<body>
+<main>
+
+<header>
+  <div class="kicker sans">Perspective · 2026</div>
+  <h1>Slugbot: A Touch-Only Swarm That Lives Like a Slime Mold</h1>
+  <p class="tagline">Wheeled robots that can only feel their neighbors gather, crawl as one slug, and scatter again, with no leader and no map.</p>
+  <div class="authors sans">
+    <span class="todo">TODO(author): Your Name</span><sup>1</sup> &nbsp;·&nbsp;
+    <span class="nw">Claude Opus 5.5<sup>2</sup></span><br>
+    <span class="ai"><sup>1</sup><span class="todo">TODO(author): PI's lab, Institution</span> &nbsp; <sup>2</sup>Anthropic, AI collaborator (implementation, medium reasoning effort)</span>
+  </div>
+  <div class="buttons sans">
+    <a class="btn" href="slugbot-perspective.pdf">Paper (PDF)</a>
+    <a class="btn alt" href="#video">Video</a>
+    <a class="btn alt" href="#sims">Simulations</a>
+    <a class="btn alt" href="https://github.com/CorelliaLab/slugbot">Code &amp; build docs</a>
+  </div>
+</header>
+
+<figure>
+  <img class="light" src="figures/fig_teaser.png" alt="Teaser: robots aggregate, migrate as a teardrop slug, and scatter as spores">
+  <figcaption>Each robot has an eight-sector touch ring and nothing else for sensing its neighbors. Simple contact rules turn a loose crowd into a teardrop slug that crawls toward food.</figcaption>
+</figure>
+
+<h2>Abstract</h2>
+<div class="abstract">
+The social amoeba <i>Dictyostelium discoideum</i> spends part of its life as thousands of independent cells and part as a single crawling slug, with no cell in charge. We ask how much of that life cycle a robot swarm can reproduce if each robot can only <em>touch</em> its neighbors. We describe a small set of local rules, built around eight bumper sectors and a contact target that depends on distance from the blob's center, under which wheeled robots hold still inside the mass, crawl along its edge, and together migrate as a teardrop-shaped slug. We extend the rules to the full cycle of foraging, aggregation by clicking sounds, migration, "stalk" growth and sporulation, and then remove the last central component: each robot builds its own map of the blob from contact lists passed only between touching neighbors. In simulation the maps stay complete until messages become rarer than about one per second. This is a perspective, not a result: we release three browser simulations, parameter sweeps, a $118-per-robot hardware design without custom electronics, and a brief written for AI coding agents, so that anyone inspired can pick the project up and keep going.
+</div>
+
+<h2 id="video">Video</h2>
+<video controls playsinline preload="metadata" poster="media/poster.jpg">
+  <source src="media/slugbot.mp4" type="video/mp4">
+</video>
+<figcaption>About a minute: the touch rules, the full life cycle, and each robot's own map of the blob. Rendered directly from the simulations.</figcaption>
+
+<h2 id="sims">Try it in your browser</h2>
+<p>All three simulations are single HTML files with sliders for every parameter. They run on a phone.</p>
+<div class="grid sans">
+  <a class="card" href="sims/v1-touch-slug.html"><div class="tag">v1</div><h3>Touch rules → slug</h3><p>Interior robots brake, edge robots crawl toward the scent. Watch a blob turn into a teardrop.</p></a>
+  <a class="card" href="sims/v2-life-cycle.html"><div class="tag">v2</div><h3>The life cycle</h3><p>Forage, aggregate, migrate, grow a "stalk", sporulate, repeat, with a central oracle.</p></a>
+  <a class="card" href="sims/v3-decentralized.html"><div class="tag">v3</div><h3>No central planner</h3><p>Touch-only gossip builds each robot's map. Clicking sounds call the swarm together.</p></a>
+</div>
+
+<h2>What we found</h2>
+<div class="two">
+  <figure style="margin:0"><img class="light" src="figures/fig_slug_tradeoff.png" alt="Slug shape vs speed"><figcaption>More tail lag makes a longer slug (L/W 1.1 → 2.0) but a slower one.</figcaption></figure>
+  <figure style="margin:0"><img class="light" src="figures/fig_maps_vs_comms.png" alt="Map quality vs communication"><figcaption>Touch-only maps survive 60% message loss but fall apart below about one message per second.</figcaption></figure>
+</div>
+<figure class="narrow">
+  <img class="light" src="figures/fig_map_snapshot.png" alt="One robot's believed map of the blob">
+  <figcaption>One robot's own map of the blob, assembled only from contact lists passed hand to hand.</figcaption>
+</figure>
+
+<h2>Build one</h2>
+<p>The hardware starting point uses off-the-shelf parts and no custom PCB: a mecanum chassis, an ESP32-S3, and eight Velostat pressure sectors on a bumper ring. The first build uses an overhead camera as a stand-in for senses touch can't yet provide, for about <b>$118 per robot</b>; the decentralized version drops the camera and adds two microphones, a piezo clicker and an IMU for about $40 more.</p>
+<div class="two">
+  <figure style="margin:0"><img class="light" src="figures/hw_architecture.png" alt="System architecture"><figcaption>System architecture.</figcaption></figure>
+  <figure style="margin:0"><img class="light" src="figures/hw_mechanical.png" alt="Mechanical layout"><figcaption>Mechanical layout.</figcaption></figure>
+</div>
+<p style="margin-top:16px">Full notes, pin tables, wiring and the bill of materials are in <a href="https://github.com/CorelliaLab/slugbot/tree/main/hardware"><code>hardware/</code></a>.</p>
+
+<h2>Use it with your AI agent</h2>
+<div class="note">
+<p>This repo is meant to be handed to a coding agent as a starting brief. <a href="https://github.com/CorelliaLab/slugbot/blob/main/AGENTS.md"><code>AGENTS.md</code></a> explains the idea, the rules that worked and the ones that didn't, the open questions, and good first tasks.</p>
+<pre class="sans" style="margin-top:10px"><code style="background:none;padding:0;color:inherit">git clone https://github.com/CorelliaLab/slugbot
+cd slugbot
+# then tell your agent:
+"Read AGENTS.md, run the sweeps, and pick an open question."</code></pre>
+</div>
+
+<h2>Related work to spark ideas</h2>
+<p>Not a survey, just things that are fun to read next to this one: Kilobots and their thousand-robot self-assembly, particle robots that move only as a collective, the Slimebot, Amoebots, M-Blocks, smarticles, morphogenetic swarms, and of course the slime molds themselves, from <i>Dictyostelium</i> signaling to <i>Physarum</i> solving a maze. The paper has the references.</p>
+
+<h2>A note on how this was made</h2>
+<p>The idea is an old undergraduate project. The simulations, sweeps, hardware design, figures, video and this page were built in conversation with Claude Opus 5.5 (Anthropic), which wrote the implementation. The human author chose the direction, judged the behavior, and made the calls. We say this plainly because it is part of the point: trying an idea is now cheap enough that shelved ideas are worth sharing.</p>
+
+<h2>Citation</h2>
+<pre><button class="copy sans" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('bib').innerText);this.textContent='Copied'">Copy</button><code id="bib" style="background:none;padding:0;color:inherit">@misc{slugbot2026,
+  title  = {Slugbot: A Touch-Only Swarm That Lives Like a Slime Mold},
+  author = {TODO(author) and {Claude Opus 5.5}},
+  year   = {2026},
+  note   = {Perspective},
+  url    = {https://corellialab.github.io/slugbot/}
+}</code></pre>
+
+<footer class="sans">
+  Code under <a href="https://github.com/CorelliaLab/slugbot/blob/main/LICENSE">MIT</a>; text, figures and video under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.<br>
+  Page style adapted from project pages we admire, especially Disney Research's.
+</footer>
+</main>
 </body>
 </html>
