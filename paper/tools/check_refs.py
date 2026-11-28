@@ -15,6 +15,7 @@ Exit code 0 = clean, 1 = errors. Standard library only.
 import re
 import sys
 import pathlib
+import urllib.parse
 import urllib.request
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -58,10 +59,33 @@ def cited_keys():
     return keys
 
 
+def doi_exists(doi):
+    """Ask the DOI registry itself (no publisher involved): responseCode 1 means the DOI is registered."""
+    import json
+    url = f"https://doi.org/api/handles/{urllib.parse.quote(doi)}"
+    req = urllib.request.Request(url, headers={"User-Agent": "slugbot-refcheck/1.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return json.load(r).get("responseCode") == 1
+    except urllib.error.HTTPError as e:
+        return False if e.code == 404 else None
+    except Exception:
+        return None
+
+
 def check_online(entries):
     errors = []
     for key, (_, f) in sorted(entries.items()):
-        target = f"https://doi.org/{f['doi']}" if "doi" in f else f.get("url")
+        if "doi" in f:
+            ok = doi_exists(f["doi"])
+            if ok is True:
+                print(f"  ok  {key} -> DOI registered")
+            elif ok is False:
+                errors.append(f"{key}: DOI {f['doi']} is not registered at doi.org")
+            else:
+                errors.append(f"{key}: could not query doi.org for {f['doi']}")
+            continue
+        target = f.get("url")
         if not target:
             continue
         req = urllib.request.Request(target, method="HEAD", headers={"User-Agent": "slugbot-refcheck/1.0"})
