@@ -41,6 +41,11 @@
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;text-decoration:none;color:inherit;display:block;transition:transform .15s,border-color .15s}
   a.card:hover{transform:translateY(-2px);border-color:var(--teal)}
+  .card{display:flex;flex-direction:column}
+  .card .go{margin-top:auto;padding-top:12px;font-size:14px;font-weight:600;color:var(--teal)}
+  .card.featured{border:1.5px solid var(--teal);background:linear-gradient(180deg,var(--teal-soft),var(--card) 70%);box-shadow:0 4px 14px rgba(47,143,136,.12)}
+  .card.featured .go{display:inline-block;align-self:flex-start;background:var(--teal);color:#fff;border-radius:999px;padding:6px 14px;margin-top:14px}
+  .badge{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--gold-soft);color:#8a6a12;font-size:11px;letter-spacing:.06em;vertical-align:1px}
   .card .tag{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);font-weight:600}
   .card h3{margin:.3em 0 .35em;font-size:19px;font-weight:600}
   .card p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
@@ -93,11 +98,11 @@ The social amoeba <i>Dictyostelium discoideum</i> spends part of its life as tho
 <figcaption>About a minute: the touch rules, the full life cycle, and each robot's own map of the blob. Rendered directly from the simulations.</figcaption>
 
 <h2 id="sims">Try it in your browser</h2>
-<p>All three simulations are single HTML files with sliders for every parameter. They run on a phone.</p>
+<p>Start with v3, the newest. All three are single HTML files with sliders for every parameter, and they run on a phone.</p>
 <div class="grid sans">
-  <a class="card" href="sims/v1-touch-slug.html"><div class="tag">v1</div><h3>Touch rules → slug</h3><p>Interior robots brake, edge robots crawl toward the scent. Watch a blob turn into a teardrop.</p></a>
-  <a class="card" href="sims/v2-life-cycle.html"><div class="tag">v2</div><h3>The life cycle</h3><p>Forage, aggregate, migrate, grow a "stalk", sporulate, repeat, with a central oracle.</p></a>
-  <a class="card" href="sims/v3-decentralized.html"><div class="tag">v3</div><h3>No central planner</h3><p>Touch-only gossip builds each robot's map. Clicking sounds call the swarm together.</p></a>
+  <a class="card featured" href="sims/v3-decentralized.html"><div class="tag">v3 <span class="badge">Latest</span></div><h3>No central planner</h3><p>Touch-only gossip builds each robot's map. Clicking sounds call the swarm together. Tap a robot to see its map.</p><span class="go">Run the simulation →</span></a>
+  <a class="card" href="sims/v2-life-cycle.html"><div class="tag">v2</div><h3>The life cycle</h3><p>Forage, aggregate, migrate, grow a "stalk", sporulate, repeat, with a central oracle.</p><span class="go">Open →</span></a>
+  <a class="card" href="sims/v1-touch-slug.html"><div class="tag">v1</div><h3>Touch rules → slug</h3><p>Interior robots brake, edge robots crawl toward the scent. Watch a blob turn into a teardrop.</p><span class="go">Open →</span></a>
 </div>
 
 <h2>What we found</h2>
