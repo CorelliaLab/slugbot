@@ -7,3 +7,4 @@ experiments/frames/
 *.bbl
 *.fls
 *.fdb_latexmk
+paper/slugbot.pdf
