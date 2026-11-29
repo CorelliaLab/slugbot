@@ -28,7 +28,7 @@ No build step. Open any file in `sims/` in a browser.
 
 ## Credits
 
-- Idea, direction and review: **Von Simmons**. The idea took shape while Von was an undergraduate researcher in Magnus Egerstedt's lab ([UCI Robot Ecology Lab](https://faculty.sites.uci.edu/robotecology/)).
+- Idea, direction and review: **Von Simmons**. The idea began as an undergraduate research project.
 - Implementation (simulations, hardware docs, experiments, paper drafting, site): **Claude Opus 5.5 (Anthropic)**, medium reasoning effort, working as an AI collaborator.
 
 ## License
