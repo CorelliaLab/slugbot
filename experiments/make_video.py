@@ -164,3 +164,9 @@ card("Slugbot", "Pick it up and keep going.", n=FPS * 4, small=small)
 ff.stdin.close()
 ff.wait()
 print("wrote", OUT / "slugbot.mp4")
+
+# GIFs of each section (no title cards), made from the finished video:
+#   ffmpeg -ss 5.2   -to 18.2  -i media/slugbot.mp4 ...  -> media/gifs/1-touch-rules-make-a-slug.gif (1x)
+#   ffmpeg -ss 20.4  -to 56.6  -i media/slugbot.mp4 ...  -> media/gifs/2-life-cycle-no-planner.gif (2x speed)
+#   ffmpeg -ss 58.87 -to 63.85 -i media/slugbot.mp4 ...  -> media/gifs/3-each-robot-builds-its-own-map.gif (+2.5 s hold)
+# Filters: fps=15, scale=640:-1, palettegen max_colors=96 + paletteuse bayer dither. See git history for the exact command.
