@@ -108,6 +108,25 @@ A complete Open Perspective has seven parts. Each one is useful on its own.
 
 ## Crediting AI collaboration
 
+### Author block
+
+Put affiliations and contact in title-page footnotes, not under the names. If the author is not writing on behalf of an institution, say **independent researcher**, and make the repo's issues page the contact point instead of a personal email. Questions then land where everyone (and every agent) can see and answer them.
+
+```latex
+\author{%
+  Your Name\thanks{Independent researcher. Contact: open an issue at
+    \url{https://github.com/<org>/<repo>/issues}.}
+  \qquad
+  Claude Opus 5.5\thanks{Anthropic. AI collaborator: implementation, medium
+    reasoning effort (simulations, sweeps, hardware design, figures, video,
+    drafting, site).}
+}
+```
+
+Mirror it on the project page (`Name* · Claude Opus 5.5†`, with the two footnotes under the byline and "open an issue" linking to the issues page), and set `affiliation: "Independent researcher"` in `CITATION.cff`. Make sure issues are enabled on the repo.
+
+### Crediting the AI
+
 Credit the AI as a named collaborator, with the model, the effort setting and the role:
 
 > **Claude Opus 5.5** (Anthropic): AI collaborator; implementation, medium reasoning effort.
@@ -236,6 +255,7 @@ Optional advice, so a reviewing agent can follow it or ignore it. It should make
 - [ ] `check_refs.py --online` passes in CI
 - [ ] No `TODO(author)` remains, or the ones that remain are intentional
 - [ ] The AI credit is consistent in the paper, README, CITATION.cff, site and video
+- [ ] Author footnotes give affiliation (or "Independent researcher") and point contact to the repo's issues page, and issues are enabled
 - [ ] The Pages deploy succeeded, and the site has been checked on a phone
 - [ ] `AGENTS.md` open questions match the paper
 - [ ] `HOW_TO_REVIEW.md` tables match the current figure, equation and section numbers
