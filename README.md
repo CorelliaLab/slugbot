@@ -21,6 +21,8 @@ This repository is a **perspective**, not a finished result: an idea, three runn
 | `paper/` | The perspective paper, bibliography and reference checker. |
 | `site/` | The GitHub Pages project site. |
 | `AGENTS.md` | Brief for AI agents (and humans): the rules, conventions, open questions and first tasks. |
+| `HOW_TO_REVIEW.md` | Optional guide for reviewing the repo, for agents or humans. |
+| `PERSPECTIVE_TEMPLATE.md` | Template for making your own perspective like this one. |
 
 ## Run the sims
 

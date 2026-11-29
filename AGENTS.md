@@ -18,6 +18,7 @@ A swarm of small wheeled robots that **sense and talk only by touch** reproduces
 | `hardware/` | `DESIGN.md`, `bom.csv`, diagrams | Camera MVP plus decentralized alternative |
 | `site/` | GitHub Pages project site | Deployed by `.github/workflows/pages.yml` |
 | `PERSPECTIVE_TEMPLATE.md` | Template and proposal for future "Open Perspectives" like this one | |
+| `HOW_TO_REVIEW.md` | Optional guide for reviewing the repo: claim-to-source maps, review tracks, known soft spots, reporting format | Advice, not rules |
 
 ## The rules (what every robot does)
 

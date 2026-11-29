@@ -30,7 +30,7 @@ It is **not a preprint**. It makes no claim of novelty or completeness. Its job 
 
 ## Deliverables checklist
 
-A complete Open Perspective has six parts. Each one is useful on its own.
+A complete Open Perspective has seven parts. Each one is useful on its own.
 
 - [ ] **1. Interactive simulations or demos.** Single-file HTML with no build step and live parameter sliders. One file per milestone (v1, v2, v3, …).
 - [ ] **2. Experiments.** A headless harness that runs the *same code* as the demos, sweeps that produce numbers, and scripts that regenerate every figure.
@@ -38,6 +38,7 @@ A complete Open Perspective has six parts. Each one is useful on its own.
 - [ ] **4. Build starting point.** A design doc, BOM, diagrams and pin tables. Enough to order parts and start, not a finished product.
 - [ ] **5. Project page and video.** A clean one-page site and a video of about a minute rendered from the sims.
 - [ ] **6. Agent brief (`AGENTS.md`).** Written so the whole repo can be handed to an AI coding agent as its preprompt.
+- [ ] **7. Review guide (`HOW_TO_REVIEW.md`).** Optional advice that makes autonomous review easy: a claim-to-source map, review tracks, known soft spots and a reporting format.
 
 ---
 
@@ -47,6 +48,7 @@ A complete Open Perspective has six parts. Each one is useful on its own.
 <project>/
 ├── README.md               # one-screen overview, repo map, credits
 ├── AGENTS.md               # the brief for AI agents (and humans)
+├── HOW_TO_REVIEW.md        # optional guide for reviewers (agents or humans)
 ├── LICENSE                 # MIT (code)
 ├── LICENSE-DOCS.md         # CC BY 4.0 (paper, docs, figures, media)
 ├── CITATION.cff
@@ -63,6 +65,7 @@ A complete Open Perspective has six parts. Each one is useful on its own.
 │   └── figures/
 ├── hardware/               # DESIGN.md, bom.csv, img/
 ├── media/                  # video, poster frame
+│   └── inspiration/        # original sketches/slides (PDF + slide images)
 ├── site/index.html         # project page
 └── .github/workflows/      # pages.yml (deploy), refs.yml (reference check)
 ```
@@ -78,9 +81,10 @@ A complete Open Perspective has six parts. Each one is useful on its own.
 ### Outline
 
 1. **Abstract (~200 words).** Cover the inspiration, the question, the approach, the one or two most interesting findings, and what's released. End with: *"This is a perspective, not a result."*
-2. **Introduction.** Tell the origin story honestly, including how long the idea sat on the shelf and why. Then list the contributions as *artifacts*, not claims.
+2. **Introduction.** Tell the origin story honestly, including how long the idea sat on the shelf and why. Name what sparked it (a video, a paper, a demo) in a sentence or two, cited and clearly labeled as *inspiration, not part of this work*. Then list the contributions as *artifacts*, not claims.
 3. **Related work to spark ideas.** Use a few short paragraphs titled *"Here are some related works that might spark your imagination."* Pick work that is fun to read alongside this one. Every reference must be verified to exist.
 4. **The core mechanism.** Give the minimal rules or model, with one equation and one diagram.
+   - For any non-obvious algorithm (Slugbot's was decentralized map building), add a short **"How it works"** subsection. Open with a plain-language paragraph, then give the math *exactly as the code implements it*, name the code function it maps to, and explain where the errors come from. A back-of-envelope estimate that you then check against a sweep is worth more than a page of derivation.
 5. **What emerged.** Describe the behavior in simulation, with one or two figures from the sweeps.
 6. **Lessons from building it.** Describe what failed first and how each failure was fixed. This is often the most useful section for the next person.
 7. **Extensions.** Cover each later version (v2, v3, …), each in a short section.
@@ -88,7 +92,7 @@ A complete Open Perspective has six parts. Each one is useful on its own.
 9. **Limitations and open questions.** Be explicit. Number the open questions so they can be cited and claimed.
 10. **Conclusion.** One paragraph.
 11. **Note on AI collaboration.** Say who did what, in plain words. See the next section.
-12. **Acknowledgments.** Include the lab or context where the idea started, with a citation.
+12. **Acknowledgments.** If the idea started in a lab or course, a short line with a citation belongs here. Keep it low-key unless the author wants it up front; the author decides how prominent it is.
 13. **Appendices.** Default parameters, and how to use the repo with an agent.
 
 ### Honesty rules
@@ -97,6 +101,8 @@ A complete Open Perspective has six parts. Each one is useful on its own.
 - Every number in the text comes from a script in `experiments/`.
 - No hand-edited figures.
 - Mark human-only information as `TODO(author)` until a human fills it. Never invent names, affiliations or results.
+- Say which references you actually used. If you find closely related work *after* building something, cite it as related and say so ("we wrote this from first principles; it is a cousin of…").
+- If a number came from a one-off measurement rather than a script, say so in `HOW_TO_REVIEW.md` as a soft spot, then script it.
 
 ---
 
@@ -136,7 +142,7 @@ The model is a clean, single-scroll project page in the style of Disney Research
 
 1. Kicker ("Perspective · YEAR"), title, a one-line tagline
 2. Authors, including the AI collaborator credit
-3. Buttons: **Paper (PDF) · Video · Simulations · Code & build docs**
+3. Buttons: **Paper (PDF) · Video · Simulations · Inspirations · Code & build docs**
 4. A hero teaser figure with a caption
 5. Abstract
 6. Video, with a poster frame
@@ -144,10 +150,11 @@ The model is a clean, single-scroll project page in the style of Disney Research
 8. What we found (2–3 figures)
 9. Build one (cost, diagrams, link to `hardware/`)
 10. Use it with your AI agent (clone command and a one-line prompt)
-11. Related work to spark ideas (a short paragraph)
-12. A note on how this was made
-13. Citation (BibTeX with a copy button)
-14. License footer
+11. **Inspirations:** where the idea came from, clearly labeled as *not* this project's work. Embed the inspiring video, link the inspiring papers as cards, and show the original sketches or slides in a swipeable viewer with a PDF download. Credit third-party images in the caption.
+12. Related work to spark ideas (a short paragraph)
+13. A note on how this was made (one or two plain sentences on the origin, then who did what)
+14. Citation (BibTeX with a copy button)
+15. Footer: licenses, plus a link to the project page that inspired the style
 
 **Style:** a calm palette (warm off-white, slate ink, one or two muted accents). Serif body text, sans-serif UI. Mobile-first. No frameworks.
 
@@ -177,11 +184,32 @@ This is what makes the project a *preprompt*. Sections:
 
 ---
 
+## `HOW_TO_REVIEW.md`: the review guide
+
+Optional advice, so a reviewing agent can follow it or ignore it. It should make autonomous review fast:
+
+1. **Orient in ten minutes:** a reading order and one thing to run.
+2. **Review tracks**, each independent, with what to check, how, and what a problem looks like:
+   - claims vs. evidence, with a table mapping every number and figure to its script and results file
+   - reproduction commands
+   - paper ↔ code, with a table mapping each equation to its function
+   - simulation stress tests (and "does it cheat?" checks for decentralized claims)
+   - hardware (BOM totals, pin conflicts, power budget)
+   - whether each reference supports the sentence it's attached to
+   - honesty and credit consistency
+   - hand-off quality (could a fresh agent start without asking?)
+3. **Known soft spots:** the honest weak points, listed up front.
+4. **Reporting format:** one finding per item with severity, location, claim, evidence and a suggested fix.
+5. **Please don't:** touch `TODO(author)` or credit fields, hand-edit results, or fork the logic.
+
+---
+
 ## Licensing
 
 - **Code:** MIT
 - **Paper, docs, figures, media:** CC BY 4.0
 - **IP:** confirm the idea is yours to release. For example, check undergraduate or lab policies. Cite the originating lab when appropriate.
+- **Third-party material:** inspirations you embed or show (videos, figures, product photos in old slides) stay their creators'. Prefer embeds and links, and credit anything you host.
 
 ---
 
@@ -196,6 +224,8 @@ This is what makes the project a *preprompt*. Sections:
 | 5. Experiments | Harness, sweeps, figures | Pick the questions worth measuring |
 | 6. Paper | Draft, references, checker | Origin story, approve the claims |
 | 7. Package | Repo, site, video, `AGENTS.md`, CI | Names, affiliations, release |
+| 8. Inspirations | Origin slides, inspiring links, credit | Say what sparked it and how prominent each credit should be |
+| 9. Review guide | `HOW_TO_REVIEW.md` with claim and code maps | Decide what counts as a soft spot |
 
 ---
 
@@ -208,6 +238,8 @@ This is what makes the project a *preprompt*. Sections:
 - [ ] The AI credit is consistent in the paper, README, CITATION.cff, site and video
 - [ ] The Pages deploy succeeded, and the site has been checked on a phone
 - [ ] `AGENTS.md` open questions match the paper
+- [ ] `HOW_TO_REVIEW.md` tables match the current figure, equation and section numbers
+- [ ] Inspirations are credited and clearly separated from the project's own work
 - [ ] The licenses are present
 
 ---
@@ -216,7 +248,7 @@ This is what makes the project a *preprompt*. Sections:
 
 Open Perspectives could become a lightweight, recurring format, for a lab, a community or a venue:
 
-- **Low bar to submit:** an idea plus the six deliverables above. No novelty requirement.
+- **Low bar to submit:** an idea plus the seven deliverables above. No novelty requirement.
 - **High bar on honesty:** reproducible figures, verified references, explicit limits, transparent AI credit.
 - **Measured by pickup, not citations:** forks, builds and follow-on perspectives that cite and extend earlier ones.
 - **Index page:** one site listing every perspective, its open questions, and who has claimed which.
