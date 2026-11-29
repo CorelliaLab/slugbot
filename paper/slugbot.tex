@@ -154,6 +154,54 @@ Each robot publishes an \emph{entry}: its ID, the IDs touching each of its secto
   \end{minipage}
 \end{figure}
 
+\subsection{How a robot builds its map}
+\label{sec:mapmath}
+
+In plain terms: every robot writes down who it is touching and in which direction, passes that note to whoever it touches, and keeps the newest note from every robot it hears about. Each note says ``robot $B$ is one robot-width from me, toward the northeast.'' A robot can chain these notes outward from itself, like following directions from one landmark to the next, to place everyone else on its own private sketch of the blob. Because many different chains reach the same robot and each disagrees slightly, the robot then nudges every position until the chains agree as well as they can. Here is that procedure as implemented in the v3 simulation.
+
+\paragraph{Entries.} Robot $i$ publishes an entry
+\begin{equation}
+E_i = \bigl(i,\ s_i,\ \kappa_i,\ a_i,\ \{(j,\theta_{ij})\}_{j \in \mathcal{C}_i}\bigr),
+\qquad
+\theta_{ij} = \hat\psi_i + k_{ij}\,\tfrac{\pi}{4},
+\end{equation}
+where $s_i$ is a version number, $\kappa_i$ the stage key (below), $a_i$ an at-food flag, $\mathcal{C}_i$ the robots touching it, and $k_{ij} \in \{0,\dots,7\}$ the sector that $j$ presses. The bearing $\theta_{ij}$ is the sector's direction in the shared compass frame, using the robot's heading estimate $\hat\psi_i$, which drifts as a random walk with standard deviation $\sigma_\psi\sqrt{t}$. A robot republishes, incrementing $s_i$, whenever its contacts, stage or food flag change, or once a second otherwise.
+
+\paragraph{Gossip.} Every $1/f$ seconds a robot sends every entry it holds to each robot it touches; each transfer is lost with probability $p$. The receiver keeps an incoming $E_k$ only if its $s_k$ is newer than the copy it holds. Entries older than $T$ seconds are ignored (and deleted after $3T$), so robots that leave the blob fade from everyone's maps. This is the flooding step of link-state routing~\cite{moy1998ospf} carried out by epidemic gossip~\cite{demers1987epidemic}, with touch as the only channel.
+
+\paragraph{The graph.} From its current entries, robot $i$ builds a graph whose edges carry displacement vectors,
+\begin{equation}
+\mathbf{d}_{ab} = \ell\,(\cos\theta_{ab},\ \sin\theta_{ab}), \qquad \mathbf{d}_{ba} = -\mathbf{d}_{ab}, \qquad \ell = 2.05\,r,
+\end{equation}
+where $\ell$ is one robot diameter plus a little bumper compression. Usually both robots report the same contact, so most pairs are joined by two slightly different edges, one from each robot's compass.
+
+\paragraph{Layout.} Robot $i$ places itself at the origin, $\mathbf{x}_i = \mathbf{0}$, and walks the graph breadth-first; the first time it reaches $b$ from $a$ it sets $\mathbf{x}_b = \mathbf{x}_a + \mathbf{d}_{ab}$. That first guess depends on which chain arrived first, so it then runs $K = 4$ sweeps of
+\begin{equation}
+\mathbf{x}_b \leftarrow \frac{1}{|\mathcal{N}_b|}\sum_{a \in \mathcal{N}_b} \bigl(\mathbf{x}_a + \mathbf{d}_{ab}\bigr) \qquad \text{for every } b \neq i,
+\label{eq:relax}
+\end{equation}
+updating positions in place. Each update moves $\mathbf{x}_b$ to the point that best agrees with all its neighbors' current positions, so the sweeps are Gauss--Seidel steps on the least-squares problem
+\begin{equation}
+\min_{\{\mathbf{x}_b\}} \sum_{(a,b)} \bigl\lVert \mathbf{x}_b - \mathbf{x}_a - \mathbf{d}_{ab} \bigr\rVert^2 \quad \text{subject to } \mathbf{x}_i = \mathbf{0}.
+\end{equation}
+Four sweeps do not reach the minimum, but they remove most of the disagreement at negligible cost. We wrote this step from first principles; it is a stripped-down cousin of relaxation-based map learning~\cite{duckett2002relaxation} and of graph-based SLAM~\cite{grisetti2010tutorial}, simplified because every robot shares a compass frame, so only positions, not orientations, need solving.
+
+\paragraph{What a robot reads off its map.} With $V_i$ the robots in the map, robot $i$ estimates the blob size and center as
+\begin{equation}
+\hat n_i = |V_i|, \qquad \hat{\mathbf{c}}_i = \frac{1}{\hat n_i}\sum_{b \in V_i} \mathbf{x}_b,
+\end{equation}
+both relative to itself and in compass coordinates, which is exactly what the slug rules need. A clicking robot turns slug when $\hat n_i \ge \lceil \mathrm{thr}\cdot N \rceil$. The food estimate $\hat{\mathbf{f}}_i$ is the at-food robot nearest $\hat{\mathbf{c}}_i$, and growth starts when $\lVert \hat{\mathbf{f}}_i - \hat{\mathbf{c}}_i \rVert$ falls below the arrival threshold.
+
+\paragraph{Stage rumors.} Stages are packed into one number, $\kappa = 5c + s$ for cycle $c$ and stage $s$, so ``later'' always means ``larger.'' Whenever a robot sees a larger $\kappa$ among its current entries whose stage is slug or later, it adopts that stage. Earlier stages (foraging, aggregating) are never adopted by rumor; they depend on what a robot senses itself.
+
+\paragraph{Where the errors come from.} Three sources dominate. \emph{Quantization}: a sector only says that a neighbor lies within $\pm 22.5^\circ$ of its center, which can put the neighbor up to about $0.4\,\ell$ to the side, but these errors are independent across links and the averaging in Eq.~\ref{eq:relax} cancels much of them. \emph{Compass drift}: an error in $\hat\psi_i$ rotates every link robot $i$ reports, and neighbors with different drifts disagree, which bends the map rather than shrinking it, as Fig.~\ref{fig:maps} shows. \emph{Staleness}: news of a robot $h$ contacts away needs several exchanges to arrive. If each hop waits about half an exchange period, $1/(2f(1-p))$, the news survives only if it arrives before it expires, roughly
+\begin{equation}
+f \gtrsim \frac{h}{2T(1-p)}.
+\end{equation}
+In our 50-robot slugs a typical robot is about 9 contacts from the farthest member of its blob, so with $T = 4$~s and $p = 0.1$ this gives $f \gtrsim 1.25$~Hz. This back-of-envelope estimate is consistent with the collapse we measure below about one exchange per second.
+
+\subsection{How good are the maps?}
+
 Fig.~\ref{fig:maps} measures map quality in a 50-robot slug. Maps stay essentially complete with up to 60\% of messages lost, and COM estimates stay within about one robot radius. The real threshold is message rate: below about one exchange per second, maps fall apart and COM error triples. Compass drift does not shrink maps but bends them, steadily increasing COM error. In end-to-end runs with heavy loss and drift, slugs still moved, but the ``arrived at food'' rumor reached few robots before others began to sporulate, a reminder that the stage-change logic is the fragile part.
 
 \begin{figure}[t]
