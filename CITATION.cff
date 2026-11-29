@@ -7,8 +7,6 @@ repository-code: "https://github.com/CorelliaLab/slugbot"
 url: "https://corellialab.github.io/slugbot/"
 date-released: 2026-11-28
 authors:
-  # TODO(author): replace with your name, affiliation and ORCID
-  - family-names: "LASTNAME"
-    given-names: "FIRSTNAME"
-    affiliation: "AFFILIATION"
+  - family-names: "Simmons"
+    given-names: "Von"
   - name: "Claude Opus 5.5 (Anthropic), AI collaborator: implementation, medium reasoning effort"
