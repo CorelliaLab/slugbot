@@ -21,6 +21,8 @@ This repository is a **perspective**, not a finished result: an idea, three runn
 | `paper/` | The perspective paper, bibliography and reference checker. |
 | `site/` | The GitHub Pages project site. |
 | `AGENTS.md` | Brief for AI agents (and humans): the rules, conventions, open questions and first tasks. |
+| `reviews/` | Self-review: five reviewer personas and a meta-review ([page](https://corellialab.github.io/slugbot/review.html)). |
+| `SELF_REVIEW_TEMPLATE.md` | Template for running a self-review on your own perspective. |
 | `HOW_TO_REVIEW.md` | Optional guide for reviewing the repo, for agents or humans. |
 | `PERSPECTIVE_TEMPLATE.md` | Template for making your own perspective like this one. |
 
