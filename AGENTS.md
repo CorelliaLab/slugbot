@@ -19,7 +19,7 @@ A swarm of small wheeled robots that **sense and talk only by touch** reproduces
 | `site/` | GitHub Pages project site | Deployed by `.github/workflows/pages.yml` |
 | `PERSPECTIVE_TEMPLATE.md` | Template and proposal for future "Open Perspectives" like this one | |
 | `reviews/` | Self-review of v1: five independent reviewer personas plus a meta-review with a v2 plan (`reviews/SELF_REVIEW.md` has all six) | Start here before planning v2 |
-| `SELF_REVIEW_TEMPLATE.md` | How to run a self-review like this one | |
+| `SELF_REVIEW_TEMPLATE.md` | How to run a self-review like this one | Optional; only when the author asks, after a perspective is complete |
 | `HOW_TO_REVIEW.md` | Optional guide for reviewing the repo: claim-to-source maps, review tracks, known soft spots, reporting format | Advice, not rules |
 
 ## The rules (what every robot does)

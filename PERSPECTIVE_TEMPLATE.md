@@ -162,7 +162,7 @@ The model is a clean, single-scroll project page in the style of Disney Research
 
 1. Kicker with the full release date ("Perspective · Month DD, YYYY"), title, a one-line tagline
 2. Authors, including the AI collaborator credit, with the footnotes under the byline
-3. Buttons: **Paper (PDF) · Video · Simulations · Inspirations · Self-review · Code & build docs** (the code button links to the GitHub repo)
+3. Buttons: **Paper (PDF) · Video · Simulations · Inspirations · Code & build docs**, plus **Self-review** only if one was requested and run (the code button links to the GitHub repo)
 4. A hero teaser figure with a caption
 5. Abstract
 6. Video, with a poster frame
@@ -272,9 +272,11 @@ Optional advice, so a reviewing agent can follow it or ignore it. It should make
 
 ---
 
-## After release: self-review
+## After release: optional self-review (on request only)
 
-Once a perspective is out, put it through a self-review: five independent reviewer agents with different personas, plus a meta-reviewer who turns their reviews into a v2 plan. Publish the reviews on a **Self-review** page linked from the project page's button row. See [`SELF_REVIEW_TEMPLATE.md`](SELF_REVIEW_TEMPLATE.md).
+A self-review is **not** part of building a perspective. Don't run one, plan one, or add a Self-review button unless the author explicitly asks, after the perspective is complete. Reviews are expensive in tokens and effort, so they're reserved for the few ideas the author decides to develop further.
+
+When requested: five independent reviewer agents with different personas, plus a meta-reviewer who turns their reviews into a v2 plan, published on a **Self-review** page linked from the project page's button row. See [`SELF_REVIEW_TEMPLATE.md`](SELF_REVIEW_TEMPLATE.md).
 
 ---
 

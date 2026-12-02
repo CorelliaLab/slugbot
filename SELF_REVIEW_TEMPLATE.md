@@ -4,6 +4,20 @@
 
 ---
 
+## Before you start: optional, and only on request
+
+**Self-review is optional, and it runs only when the author explicitly asks for it, after the perspective is complete.** Agents: don't start one on your own, don't add it to a perspective's build plan, and don't suggest it as a default next step.
+
+Why it's gated: a self-review costs a lot of tokens and effort (six agents, each reading the whole repo and running code). Most perspectives don't need one:
+
+- **Simple ideas** are fully served by the perspective itself.
+- **Ideas that didn't pan out** aren't worth carrying further, so reviewing them wastes effort.
+- **Ideas with real potential** are the ones worth reviewing, and choosing which ones is the author's call. A review is the first step of deliberately developing an idea toward v2.
+
+So the order is: finish and release the perspective first; the author decides whether it earns a review; only then follow this template. If you're unsure whether the author has asked, ask them rather than starting.
+
+---
+
 ## Why
 
 AI makes papers cheap, so the bottleneck moves to judgment: which ideas are worth carrying further, and what would make them exceptional instead of merely finished. Peer review is imperfect, but at its best it does exactly that, and not just for surface polish. A self-review emulates it:
@@ -144,6 +158,7 @@ tools/build_review_page.py  # builds both from reviews/0*.md
 
 ## Checklist
 
+- [ ] The author explicitly requested this review, after the perspective was complete
 - [ ] Snapshot commit recorded; reviewers ran read-only on it
 - [ ] Reviewers 1–5 were fresh agents with no memory of building the project, run independently
 - [ ] Each review follows the format and grounds criticisms in real evidence; any rule-breaking review was rerun, not edited
